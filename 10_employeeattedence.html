@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Attendance Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #f5f5f5;
+    }
+    h2 {
+      text-align: center;
+    }
+    input, select, button {
+      padding: 8px;
+      margin: 5px 0;
+      font-size: 16px;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #007bff;
+      color: white;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      background-color: #fff;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    .action-btn {
+      background-color: #28a745;
+      margin-right: 5px;
+    }
+    .absent-btn {
+      background-color: #dc3545;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Employee Attendance Management</h2>
+
+<div>
+  <input type="text" id="empName" placeholder="Employee Name">
+  <input type="text" id="empID" placeholder="Employee ID">
+  <input type="text" id="empDept" placeholder="Department">
+  <button onclick="addEmployee()">Add Employee</button>
+</div>
+
+<div>
+  <label>Filter by Department: </label>
+  <select id="deptFilter" onchange="displayEmployees()">
+    <option value="">All</option>
+  </select>
+
+  <label>Filter by Attendance: </label>
+  <select id="statusFilter" onchange="displayEmployees()">
+    <option value="">All</option>
+    <option value="Present">Present</option>
+    <option value="Absent">Absent</option>
+  </select>
+
+  <label>Sort by: </label>
+  <select id="sortFilter" onchange="displayEmployees()">
+    <option value="">None</option>
+    <option value="name">Name</option>
+    <option value="attendance">Attendance Count</option>
+  </select>
+</div>
+
+<table id="employeeTable">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>ID</th>
+      <th>Department</th>
+      <th>Attendance Count</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- Employees will appear here -->
+  </tbody>
+</table>
+
+<script src="10_employeeattedence.js"></script>
+
+</body>
+</html>
